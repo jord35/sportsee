@@ -1,6 +1,9 @@
 import type { Route } from "./+types/dashboard";
 import { useOutletContext } from "react-router";
 import type { ProtectedOutletContext } from "./protected";
+import WeeklyDistanceChart from "../components/weekly-distance-chart";
+import HeartRateChart from "../components/heart-rate-chart";
+import WeeklyGoalChart from "../components/weekly-goal-chart";
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -13,7 +16,7 @@ export function meta({ }: Route.MetaArgs) {
 }
 
 export default function Dashboard() {
-    const { profile, statistics } = useOutletContext<ProtectedOutletContext>();
+    const { profile, statistics, activity } = useOutletContext<ProtectedOutletContext>();
 
     return (
         <div>
@@ -40,6 +43,12 @@ export default function Dashboard() {
                     <p>Age</p>
                     <p>{profile.age} ans</p>
                 </div>
+            </div>
+
+            <div>
+                <WeeklyDistanceChart data={activity} />
+                <HeartRateChart data={activity} />
+                <WeeklyGoalChart data={activity} />
             </div>
         </div>
     );
