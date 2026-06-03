@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { redirect, useNavigate } from "react-router";
 import { useAuth } from "../contexts/auth";
+import { loginUser } from "../services/api";
 import type { Route } from "./+types/login";
 
 export function meta({ }: Route.MetaArgs) {
@@ -36,18 +37,7 @@ export default function Login() {
         setIsLoading(true);
 
         try {
-            const response = await fetch("http://localhost:8000/api/login", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ username, password }),
-            });
-
-            if (!response.ok) {
-                const data = await response.json();
-                throw new Error(data.message || "Identifiants invalides");
-            }
-
-            const data = await response.json();
+            const data = await loginUser(username, password);
             login(data.token);
             navigate("/dashboard");
         } catch (err) {
@@ -60,52 +50,62 @@ export default function Login() {
     }
 
     return (
-        <div>
-            <div>
-                <h1>SportSee</h1>
-                <p>Connectez-vous pour accéder à votre tableau de bord</p>
+        <div style={{ display: "flex", height: "100vh" }}>
+            <section style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <div>
+                    <h1>SportSee</h1>
+                    <p>Connectez-vous pour accéder à votre tableau de bord</p>
 
-                {error && (
-                    <div>{error}</div>
-                )}
+                    {error && (
+                        <div>{error}</div>
+                    )}
 
-                <form onSubmit={handleSubmit}>
-                    <div>
-                        <label htmlFor="username">Nom d'utilisateur</label>
-                        <input
-                            id="username"
-                            type="text"
-                            value={username}
-                            onChange={(e) => setUsername(e.target.value)}
-                            required
-                            autoComplete="username"
-                            placeholder="Entrez votre nom d'utilisateur"
-                        />
-                    </div>
+                    <form onSubmit={handleSubmit}>
+                        <div>
+                            <label htmlFor="username">Nom d'utilisateur</label>
+                            <input
+                                id="username"
+                                type="text"
+                                value={username}
+                                onChange={(e) => setUsername(e.target.value)}
+                                required
+                                autoComplete="username"
+                                placeholder="Entrez votre nom d'utilisateur"
+                            />
+                        </div>
 
-                    <div>
-                        <label htmlFor="password">Mot de passe</label>
-                        <input
-                            id="password"
-                            type="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                            autoComplete="current-password"
-                            placeholder="Entrez votre mot de passe"
-                        />
-                    </div>
+                        <div>
+                            <label htmlFor="password">Mot de passe</label>
+                            <input
+                                id="password"
+                                type="password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                                autoComplete="current-password"
+                                placeholder="Entrez votre mot de passe"
+                            />
+                        </div>
 
-                    <button type="submit" disabled={isLoading}>
-                        {isLoading ? "Connexion..." : "Se connecter"}
-                    </button>
-                </form>
+                        <button type="submit" disabled={isLoading}>
+                            {isLoading ? "Connexion..." : "Se connecter"}
+                        </button>
+                    </form>
 
-                <p>
-                    Comptes de test : sophiemartin / password123, emmaleroy / password789,
-                    marcdubois / password456
-                </p>
-            </div>
+                    <p>
+                        Comptes de test : sophiemartin / password123, emmaleroy / password789,
+                        marcdubois / password456
+                    </p>
+                </div>
+            </section>
+
+            <aside style={{ flex: 1 }}>
+                <img
+                    src="/Background picture.png"
+                    alt=""
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
+            </aside>
         </div>
     );
 }
