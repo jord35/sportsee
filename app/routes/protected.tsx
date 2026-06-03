@@ -1,5 +1,6 @@
 import { Outlet, redirect, useNavigate } from "react-router";
 import { useAuth } from "../contexts/auth";
+import { getCurrentUserData } from "../services/api";
 import type { Route } from "./+types/protected";
 
 export type ProtectedOutletContext = {
@@ -35,8 +36,8 @@ export async function clientLoader({ }: Route.ClientLoaderArgs) {
     if (!token) {
         return redirect("/login");
     }
-    const { userDataMock } = await import("../../src/mocks/userDataMock");
-    return userDataMock;
+    const data = await getCurrentUserData();
+    return data;
 }
 
 export default function ProtectedLayout({ loaderData }: Route.ComponentProps) {
