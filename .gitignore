@@ -5,3 +5,6 @@
 # React Router
 /.react-router/
 /build/
+
+# Roo Code custom modes (individual config, not for versioning)
+.roomodes
