@@ -31,7 +31,7 @@ export type ProtectedOutletContext = {
 export async function clientLoader({ }: Route.ClientLoaderArgs) {
     const token =
         typeof window !== "undefined"
-            ? localStorage.getItem("sportsee_token")
+            ? sessionStorage.getItem("sportsee_token")
             : null;
     if (!token) {
         return redirect("/login");
